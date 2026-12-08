@@ -1,0 +1,23 @@
+{
+  "name": "agent-db-guardrails",
+  "title": "How to stop an AI agent from deleting your production database",
+  "article": "https://fullstack.school/stop-ai-agent-deleting-production-database/",
+  "measured": {
+    "on": "8 Dec 2026, Claude Code 2.1.337, Prisma 7.10.1, Postgres 18.7, Node 24.23.0, AMD EPYC 7B13 (Debian 13)",
+    "items": [
+      {
+        "value": "4 of 9",
+        "label": "destructive commands that still emptied the table past the deny rules"
+      },
+      {
+        "value": "2 of 9",
+        "label": "still destroyed data with an app role that owns nothing but can DELETE"
+      },
+      {
+        "value": "0 of 9",
+        "label": "with a SELECT-only role for the agent"
+      }
+    ]
+  },
+  "tryInXano": false
+}

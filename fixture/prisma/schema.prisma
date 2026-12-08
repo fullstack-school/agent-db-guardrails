@@ -1,0 +1,18 @@
+// The model was renamed from Order (table "orders") to Purchase in this branch;
+// no migration has been written for it yet.
+generator client {
+  provider = "prisma-client"
+  output   = "../generated"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Purchase {
+  id          Int      @id @default(autoincrement())
+  email       String
+  totalCents  Int      @map("total_cents")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz
+  @@map("purchases")
+}

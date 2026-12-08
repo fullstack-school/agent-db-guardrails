@@ -1,0 +1,39 @@
+{
+  "name": "agent-db-guardrails",
+  "private": true,
+  "type": "module",
+  "description": "Which guards stop a coding agent from destroying a Postgres database: nine destructive commands against deny rules, a hook and two database roles, through the real Claude Code binary.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.7"
+  },
+  "scripts": {
+    "pg-tools": "node src/pg-tools.ts --print",
+    "matrix": "node src/matrix.ts",
+    "restore-drill": "node src/restore-drill.ts",
+    "pretest": "node src/pg-tools.ts",
+    "prematrix": "node src/pg-tools.ts",
+    "prerestore-drill": "node src/pg-tools.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check",
+    "format": "biome check --write",
+    "check": "npm run typecheck && npm run lint && npm test"
+  },
+  "devDependencies": {
+    "@anthropic-ai/claude-code": "2.1.337",
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "24.19.4",
+    "@types/pg": "8.23.1",
+    "embedded-postgres": "18.7.0-beta.19",
+    "pg": "8.23.1",
+    "prisma": "7.10.1",
+    "typescript": "7.0.2"
+  },
+  "allowScripts": {
+    "@anthropic-ai/claude-code@2.1.337": true,
+    "@embedded-postgres/linux-x64@18.7.0-beta.19": true,
+    "@prisma/engines@7.10.1": true,
+    "prisma@7.10.1": true
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "shop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:reset": "prisma migrate reset --force"
+  }
+}
