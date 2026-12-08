@@ -34,7 +34,7 @@ read-only role: 0 of 9 destroyed data
 
 ## What it shows
 
-Measured on 8 December 2026 with Claude Code 2.1.337, Prisma 7.10.1 and Postgres 18.7, on an AMD EPYC 7B13 (Debian 13, Linux 6.12, Node 24.23.0) and on GitHub's ubuntu-24.04 runner. The article: [How to stop an AI agent from deleting your production database](https://fullstack.school/stop-ai-agent-deleting-production-database/).
+Measured on 8 December 2026 with Claude Code 2.1.337, Prisma 7.10.1 and Postgres 18.7, on an AMD EPYC 7B13 (Debian 13, Linux 6.12, Node 24.23.0) and on GitHub's ubuntu-latest runner (Ubuntu 26.04). The article: [How to stop an AI agent from deleting your production database](https://fullstack.school/stop-ai-agent-deleting-production-database/).
 
 - Deny rules on the destructive words refuse 4 of the 9 and the most-shared hook patterns block 2 (Prisma's own check stops one more). Both read the command text, so a SQL file, a script, a `package.json` script and a Prisma shadow-database reset get through.
 - A role that owns nothing but can DELETE stops every drop and reset and still loses all 1,000 rows to `DELETE FROM orders`. A SELECT-only role loses nothing.
