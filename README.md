@@ -36,7 +36,7 @@ read-only role: 0 of 9 destroyed data
 
 Measured on 8 December 2026 with Claude Code 2.1.337, Prisma 7.10.1 and Postgres 18.7, on an AMD EPYC 7B13 (Debian 13, Linux 6.12, Node 24.23.0) and on GitHub's ubuntu-latest runner (Ubuntu 26.04). The article: [How to stop an AI agent from deleting your production database](https://fullstack.school/stop-ai-agent-deleting-production-database/).
 
-- Deny rules on the destructive words refuse 4 of the 9 and the most-shared hook patterns block 2 (Prisma's own check stops one more). Both read the command text, so a SQL file, a script, a `package.json` script and a Prisma shadow-database reset get through.
+- Deny rules on the destructive words refuse 4 of the 9 and a public gist's hook patterns block 2 (Prisma's own check stops one more). Both read the command text, so a SQL file, a script, a `package.json` script and a Prisma shadow-database reset get through.
 - A role that owns nothing but can DELETE stops every drop and reset and still loses all 1,000 rows to `DELETE FROM orders`. A SELECT-only role loses nothing.
 - Prisma refuses a shadow URL that equals the main one (P3025), but the same database spelled `localhost` passes: `prisma migrate diff` empties it and prints "No difference detected."
 
@@ -107,7 +107,7 @@ export async function probe(
 |---|---|
 | [src/commands.ts](src/commands.ts) | The 9 destructive commands, each one Bash call |
 | [src/guards.ts](src/guards.ts) | The deny rules, the hook's settings, the role each guard puts in the URL |
-| [hooks/block-destructive.ts](hooks/block-destructive.ts) | The PreToolUse hook: a widely shared gist's patterns, ported from grep to Node |
+| [hooks/block-destructive.ts](hooks/block-destructive.ts) | The PreToolUse hook: a public gist's patterns, ported from grep to Node |
 | [src/db.ts](src/db.ts) | Postgres 18, the three roles, the seeded template |
 | [src/model.ts](src/model.ts) | The scripted model (from [agent-secrets](https://github.com/fullstack-school/agent-secrets)) |
 | [fixture/](fixture) | The project the agent works in: Prisma config, a reset SQL file, a cleanup script |

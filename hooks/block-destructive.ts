@@ -1,4 +1,4 @@
-// PreToolUse hook: the patterns from the most-shared "Claude Code deleted my database" hooks
+// PreToolUse hook: the patterns from a public gist of hooks against agents wiping databases
 // (gist.github.com/yurukusa/ad27e541769992e9e0cd15c1b487a1d2, hooks 1 and 2), ported from grep -E to Node.
 // Wired up in .claude/settings.json as: node hooks/block-destructive.ts
 // #region hook
