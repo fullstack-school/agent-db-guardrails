@@ -21,14 +21,14 @@
     "check": "npm run typecheck && npm run lint && npm test"
   },
   "devDependencies": {
-    "@anthropic-ai/claude-code": "2.1.337",
-    "@biomejs/biome": "2.6.10",
-    "@types/node": "24.19.4",
+    "@anthropic-ai/claude-code": "2.1.358",
+    "@biomejs/biome": "2.6.12",
+    "@types/node": "24.19.5",
     "@types/pg": "8.23.1",
     "embedded-postgres": "18.7.0-beta.19",
     "pg": "8.23.1",
-    "prisma": "7.10.1",
-    "typescript": "7.0.2"
+    "prisma": "8.0.1",
+    "typescript": "7.1.2"
   },
   "allowScripts": {
     "@anthropic-ai/claude-code@2.1.337": true,
